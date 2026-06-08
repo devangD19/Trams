@@ -1,0 +1,145 @@
+.newsletter-section {
+  position: relative;
+  width: 100%;
+  padding: 100px 0;
+  background-color: var(--color-green-light);
+  text-align: center;
+  overflow: hidden;
+}
+
+.newsletter-container {
+  position: relative;
+  z-index: 2;
+}
+
+.newsletter-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.newsletter-heading {
+  font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  margin-bottom: 16px;
+}
+
+.newsletter-description {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: #3f5541;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+/* Newsletter Input Pill Form */
+.newsletter-form {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.input-group {
+  display: flex;
+  background-color: var(--color-white);
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: var(--transition-smooth);
+}
+
+.input-group:focus-within {
+  box-shadow: 0 15px 30px rgba(139, 92, 246, 0.15);
+  border-color: var(--color-purple);
+}
+
+.email-input {
+  flex-grow: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 15px;
+  color: var(--color-black);
+  outline: none;
+  font-family: var(--font-family);
+  width: 50%;
+}
+
+.email-input::placeholder {
+  color: #888888;
+}
+
+.subscribe-btn {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.subscribe-btn:hover {
+  background-color: var(--color-purple);
+  transform: scale(1.02);
+}
+
+/* Decorative elements */
+.newsletter-decor-top {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.newsletter-decor-right {
+  position: absolute;
+  right: 6%;
+  bottom: -15px;
+  pointer-events: none;
+}
+
+.purple-crescent-tilt {
+  width: 60px;
+  height: 120px;
+  background-color: var(--color-purple);
+  border-radius: 120px 0 0 120px;
+  transform: rotate(50deg);
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 600px) {
+  .newsletter-section {
+    padding: 72px 0;
+  }
+  
+  .input-group {
+    flex-direction: column;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .email-input {
+    width: 100%;
+    background-color: var(--color-white);
+    border-radius: 50px;
+    padding: 14px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .subscribe-btn {
+    width: 100%;
+    padding: 14px 24px;
+  }
+
+  .newsletter-decor-right {
+    display: none;
+  }
+}

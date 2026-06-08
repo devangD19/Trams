@@ -1,0 +1,209 @@
+.testimonial-section {
+  position: relative;
+  padding: 100px 0;
+  background-color: var(--color-white);
+  overflow: visible;
+}
+
+.testimonial-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.testimonial-heading {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  text-align: center;
+  margin-bottom: 96px;
+}
+
+/* Card Wrapper holds card and absolute positioned avatars */
+.testimonial-card-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Testimonial Card */
+.testimonial-card {
+  position: relative;
+  background-color: var(--color-green-light);
+  padding: 56px 48px;
+  border-radius: 28px;
+  box-shadow: var(--shadow-medium);
+  z-index: 2;
+  max-width: 600px;
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+}
+
+.testimonial-text {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: #2c3e2e;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+/* Quote Marks styling */
+.quote-mark {
+  font-family: Georgia, serif;
+  font-size: 8rem;
+  color: rgba(0, 0, 0, 0.04);
+  line-height: 0.1;
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+}
+
+.open-quote {
+  top: 50px;
+  left: 20px;
+}
+
+.close-quote {
+  bottom: -20px;
+  right: 20px;
+}
+
+/* Floating Avatars basic styling */
+.floating-avatar {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  border: 3px solid var(--color-white);
+  z-index: 3;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  animation: float-testimonial 6s ease-in-out infinite alternate;
+}
+
+.floating-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.floating-avatar:hover {
+  transform: scale(1.2) translateY(-10px);
+  z-index: 10;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Coordinates of floating avatars on desktop */
+.cust-top-left {
+  left: 5%;
+  top: -15px;
+}
+
+.cust-mid-left {
+  left: -20px;
+  top: 40%;
+}
+
+.cust-bot-left {
+  left: 8%;
+  bottom: -10px;
+}
+
+.cust-top-right {
+  right: 5%;
+  top: -5px;
+}
+
+.cust-mid-right {
+  right: -10px;
+  top: 45%;
+}
+
+.cust-bot-right {
+  right: 6%;
+  bottom: -40px;
+  border: 4px solid var(--color-white);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Testimonial card hover shadow transition on floating avatar hover */
+@keyframes float-testimonial {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+/* Responsiveness Adaptations */
+@media (max-width: 992px) {
+  .cust-mid-left {
+    left: 10px;
+  }
+  .cust-mid-right {
+    right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-heading {
+    margin-bottom: 48px;
+  }
+  
+  .testimonial-card-wrapper {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .testimonial-card {
+    padding: 40px 24px;
+  }
+
+  /* Reposition avatars to a neat row below the card on mobile */
+  .floating-avatar {
+    position: static;
+    margin: 8px;
+    animation: none !important;
+    display: inline-block;
+  }
+
+  .floating-avatar:hover {
+    transform: scale(1.1);
+  }
+
+  /* Wrap avatars in a container or let them sit as inline items */
+  .testimonial-card-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Create a custom row container for mobile layout in App or CSS.
+     Let's override display on mobile: */
+  .testimonial-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+
+  /* We will dynamically wrap the avatars on mobile using flex wrapper */
+  .floating-avatar {
+    position: relative;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+  }
+  
+  /* We will set up a container class dynamically or in CSS */
+}

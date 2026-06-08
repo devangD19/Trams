@@ -1,0 +1,210 @@
+.services-section {
+  position: relative;
+  padding: 100px 0;
+  background-color: var(--color-white);
+  border-top: 1px solid #f3f4f6;
+}
+
+.services-container {
+  max-width: var(--max-width);
+}
+
+.services-header {
+  margin-bottom: 64px;
+}
+
+.services-heading {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+}
+
+/* Services List and Rows */
+.services-list {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-row-link {
+  display: block;
+  width: 100%;
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 44px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: var(--transition-smooth);
+}
+
+/* Tag column (Left) */
+.service-tag-col {
+  width: 25%;
+  padding-right: 24px;
+  transition: var(--transition-smooth);
+}
+
+.service-tag {
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  color: #666666;
+  line-height: 1.5;
+  display: block;
+}
+
+/* Title column (Center) */
+.service-title-col {
+  width: 60%;
+  display: flex;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.service-title {
+  font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-black);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Inline graphic badge on Row 3 */
+.service-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(32px, 5vw, 44px);
+  height: clamp(32px, 5vw, 44px);
+  border-radius: 50%;
+  overflow: hidden;
+  margin-left: 16px;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(2px);
+}
+
+.service-badge-inline img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Arrow column (Right) */
+.service-arrow-col {
+  width: 10%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.arrow-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: var(--transition-smooth);
+}
+
+.service-arrow-icon {
+  color: var(--color-black);
+  transition: var(--transition-smooth);
+}
+
+/* Hover effects */
+.service-row-link:hover .service-row {
+  background-color: var(--color-gray-light);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.service-row-link:hover .service-tag-col {
+  transform: translateX(8px);
+}
+
+.service-row-link:hover .service-title-col {
+  transform: translateX(12px);
+  color: var(--color-purple);
+}
+
+.service-row-link:hover .service-title {
+  color: var(--color-purple);
+}
+
+.service-row-link:hover .arrow-wrapper {
+  background-color: var(--color-black);
+}
+
+.service-row-link:hover .service-arrow-icon {
+  color: var(--color-white);
+  transform: rotate(-45deg);
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .service-row {
+    padding: 32px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 60px 0;
+  }
+  
+  .services-header {
+    margin-bottom: 36px;
+    text-align: center;
+  }
+
+  .service-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .service-tag-col,
+  .service-title-col,
+  .service-arrow-col {
+    width: 100%;
+  }
+
+  .service-tag-col {
+    padding-right: 0;
+  }
+
+  .service-arrow-col {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+
+  .service-row-link:hover .service-row {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .service-row-link:hover .service-tag-col,
+  .service-row-link:hover .service-title-col {
+    transform: translateX(4px);
+  }
+  
+  .service-row-link:hover .service-arrow-icon {
+    transform: rotate(0deg) translateX(4px);
+  }
+
+  .service-row-link:hover .arrow-wrapper {
+    background-color: transparent;
+  }
+
+  .service-row-link:hover .service-arrow-icon {
+    color: var(--color-purple);
+  }
+}
